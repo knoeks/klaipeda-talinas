@@ -102,6 +102,10 @@ a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--route);outline-
 .ck .carbon{display:block;margin-top:8px;padding:10px 12px;border-left:3px solid var(--route);border-radius:4px 8px 8px 4px;background:color-mix(in srgb,var(--route) 9%,transparent);font-size:14.5px;color:var(--ink)}
 .pcard.note p+p{margin-top:6px}
 .daily li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 14px;padding:9px 0}
+.rules{margin:0;padding:0;list-style:none;counter-reset:r}
+.rules li{counter-increment:r;display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:12px;padding:9px 0}
+.rules li+li{border-top:1px solid var(--line)}
+.rules li::before{content:counter(r);font:700 22px/1 "Barlow Condensed",sans-serif;color:var(--route);text-align:right}
 .daily .w{font-size:13.5px;font-weight:600;color:var(--pine);padding-top:2px}
 @media(max-width:600px){.daily li{grid-template-columns:minmax(0,1fr)}}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px 28px}
@@ -214,12 +218,23 @@ footer p+p{margin-top:6px}
         </div>
 
         <div class="pcard">
+          <div class="ph"><h3>Pagrindinės taisyklės</h3></div>
+          <ol class="rules">
+            <li>Šalmas – visada.</li>
+            <li>Važiuojam eile, vienas paskui kitą: taip lengviau gale važiuojantiems.</li>
+            <li>Sustojam, kai reikia, bet dažniausiai maždaug kas 20 km.</li>
+            <li>Jei kas nors sako, kad tau reikia gelio, imk tą prakeiktą gelį xD</li>
+            <li>Važiuojant jokio riebaus maisto, daugiausia lengvas maistas.</li>
+          </ol>
+        </div>
+
+        <div class="pcard">
           <div class="ph"><h3>Kiekvieną dieną kelyje</h3></div>
           <ul class="daily">
-            <li><span class="w">Rytas</span><span>Kava ir sotūs, angliavandenių gausūs pusryčiai.</span></li>
+            <li><span class="w">Rytas</span><span>Kava ir sotūs, gausūs angliavandenių pusryčiai. Išgert 0,5–1 litro vandens.</span></li>
             <li><span class="w">Prieš važiuojant</span><span>Kremas nuo nutrynimų ir patikrintas padangų slėgis.</span></li>
-            <li><span class="w">Kelyje</span><span>Gerk pagal priminimą, nelauk troškulio.</span></li>
-            <li><span class="w">Vakare</span><span>Apžiūrėk, ar neprisisiurbė erkė.</span></li>
+            <li><span class="w">Kelyje</span><span>Gerk ir valgyk pagal priminimą, nelauk troškulio ar alkio.</span></li>
+            <li><span class="w">Vakare</span><span>Apžiūrim, ar neprisirinkom erkių.</span></li>
           </ul>
         </div>
       </div>
