@@ -88,6 +88,22 @@ a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--route);outline-
 .hl .k{font-size:13.5px;color:var(--pine);font-weight:600}
 .hl h3{font-size:21px}
 .hl p{font-size:15px;color:var(--mut)}
+.prep{display:grid;gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
+.pc{font-size:13.5px;color:var(--mut);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ck,.daily{list-style:none;margin:0;padding:0}
+.ck li+li,.daily li+li{border-top:1px solid var(--line)}
+.ck label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;padding:10px 0;cursor:pointer;align-items:start}
+.ck input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--pine);cursor:pointer}
+.ck b{font-weight:600;display:block}
+.ck small{display:block;font-size:14.5px;color:var(--mut);margin-top:2px}
+.ck input:checked+span>b{color:var(--mut);text-decoration:line-through;text-decoration-thickness:1.5px}
+.ck .carbon{display:block;margin-top:8px;padding:10px 12px;border-left:3px solid var(--route);border-radius:4px 8px 8px 4px;background:color-mix(in srgb,var(--route) 9%,transparent);font-size:14.5px;color:var(--ink)}
+.pcard.note p+p{margin-top:6px}
+.daily li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 14px;padding:9px 0}
+.daily .w{font-size:13.5px;font-weight:600;color:var(--pine);padding-top:2px}
+@media(max-width:600px){.daily li{grid-template-columns:minmax(0,1fr)}}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px 28px}
 .facts h3{font-size:21px;margin-bottom:4px}
 table{border-collapse:collapse;width:100%;font-size:15px}
@@ -103,7 +119,7 @@ footer p+p{margin-top:6px}
  .content{grid-column:2}
 }
 @media(max-width:979px){.content{display:contents}.hero{order:-1}}
-@media(max-width:600px){body{font-size:16px}.lead{font-size:17.5px}.tl li{grid-template-columns:3.6em minmax(0,1fr);gap:0 18px}.km{font-size:19px}.top nav a{padding:8px 7px}table{font-size:13.5px}}
+@media(max-width:600px){body{font-size:16px}.lead{font-size:17.5px}.tl li{grid-template-columns:3.6em minmax(0,1fr);gap:0 18px}.km{font-size:19px}html{scroll-padding-top:100px}.top nav{flex-wrap:nowrap;overflow-x:auto;gap:2px;max-width:100%}.top nav a{padding:8px 5px;font-size:14px;white-space:nowrap}table{font-size:13.5px}}
 @keyframes drawin{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .anim .stg{stroke-dasharray:1;stroke-dashoffset:1;animation:drawin .5s ease-out forwards}
 @media(prefers-reduced-motion:reduce){.anim .stg{animation:none;stroke-dashoffset:0}.legbox{transition:none}}
@@ -112,7 +128,7 @@ footer p+p{margin-top:6px}
 <body>
 <header class="top">
   <a class="brand" href="#top">Klaipėda <b>→</b> Talinas</a>
-  <nav aria-label="Skyriai"><a href="#stages">Etapai</a><a href="#elevation">Reljefas</a><a href="#highlights">Lankytinos vietos</a></nav>
+  <nav aria-label="Skyriai"><a href="#stages">Etapai</a><a href="#elevation">Reljefas</a><a href="#highlights">Lankytinos vietos</a><a href="#prep">Pasiruošimas</a></nav>
 </header>
 <div class="wrap" id="top">
   <aside class="mapcol" aria-label="Maršruto žemėlapis">
@@ -148,6 +164,65 @@ footer p+p{margin-top:6px}
       <div class="sec-h"><h2>Ką pamatysime pakeliui</h2>
         <p>Mūsų Komoot maršrute pažymėtos vietos ir dar kelios žymiausios pakeliui.</p></div>
       <ul class="hl" id="hl"></ul>
+    </section>
+
+    <section class="band" id="prep">
+      <div class="sec-h"><h2>Pasiruošimas kelionei</h2>
+        <p>Ką padaryti iš anksto ir ką pasiimti. Važiuojame keturiese, nakvojame viešbučiuose. Pažymėkite, ką jau turite: žymės išsaugomos tik jūsų telefone ar kompiuteryje.</p></div>
+      <div class="prep">
+        <div class="pcard" data-g="before">
+          <div class="ph"><h3>Prieš kelionę</h3><span class="pc"></span></div>
+          <ul class="ck">
+            <li><label><input type="checkbox" data-k="servisas"><span><b>Dviračio servisas likus 2–3 savaitėms</b><small>Kad liktų laiko viską sutvarkyti. Patepta ir dėl susidėvėjimo patikrinta grandinė, stabdžių trinkelės, padangos, pavaros, priveržti varžtai.</small></span></label></li>
+            <li><label><input type="checkbox" data-k="bagazine"><span><b>Bagažinė ir krepšiai sumontuoti ir išbandyti</b>
+              <small class="carbon"><b>Karboninis rėmas.</b> Ne kiekviena bagažinė jam tinka. Pirmiausia patikrinkite, ar rėme yra bagažinės tvirtinimo skylių. Jei nėra, rinkitės dirželiais tvirtinamus krepšius (po balneliu, rėme, ant vairo) – jiems bagažinės nereikia. Arba bagažinę, tvirtinamą prie rato ašies (pvz., Tailfin, Old Man Mountain). Venkite bagažinių, kurios spaudžiamos ant balnelio stovo, nebent tai leidžia gamintojas. Ten, kur dirželiai liečia rėmą, užklijuokite apsauginę plėvelę.</small></span></label></li>
+            <li><label><input type="checkbox" data-k="kabliukas"><span><b>Sava atsarginė bėgių permetėjo auselė</b><small>Angl. derailleur hanger. Kiekvienas rėmo modelis turi savo auselę, tad viena atsarginė visiems netiks.</small></span></label></li>
+            <li><label><input type="checkbox" data-k="kamera"><span><b>Atsarginė kamera savo dydžio</b><small>Rato dydis, padangos plotis ir ventilio tipas (Presta ar Schrader).</small></span></label></li>
+            <li><label><input type="checkbox" data-k="jungtys"><span><b>Savos grandinės jungtys</b><small>Angl. quick link. Turi tikti jūsų grandinei: 10, 11 ar 12 pavarų.</small></span></label></li>
+            <li><label><input type="checkbox" data-k="bandymas"><span><b>Bandomasis važiavimas</b><small>Apie 50 km su pilnai prikrautu dviračiu, likus kelioms savaitėms.</small></span></label></li>
+          </ul>
+        </div>
+
+        <div class="pcard" data-g="pack">
+          <div class="ph"><h3>Kiekvienas pasiima</h3><span class="pc"></span></div>
+          <ul class="ck">
+            <li><label><input type="checkbox" data-k="kelnes"><span><b>Paminkštintos dviratininko kelnės ar šortai</b><small>Užtenka vienų.</small></span></label></li>
+            <li><label><input type="checkbox" data-k="kremas"><span><b>Savas kremas nuo nutrynimų</b><small>Angl. chamois cream. Kiekvienam savas.</small></span></label></li>
+            <li><label><input type="checkbox" data-k="apranga"><span><b>Dviratininko apranga</b></span></label></li>
+            <li><label><input type="checkbox" data-k="striuke"><span><b>Plona neperšlampama striukė</b></span></label></li>
+            <li><label><input type="checkbox" data-k="siltas"><span><b>Šiltas apatinis sluoksnis</b><small>Vakarai prie jūros gali būti vėsūs.</small></span></label></li>
+            <li><label><input type="checkbox" data-k="pirstines"><span><b>Dviratininko pirštinės</b></span></label></li>
+            <li><label><input type="checkbox" data-k="salmas"><span><b>Šalmas</b></span></label></li>
+            <li><label><input type="checkbox" data-k="saule"><span><b>Akiniai nuo saulės ir kremas nuo saulės</b></span></label></li>
+            <li><label><input type="checkbox" data-k="uodai"><span><b>Priemonė nuo uodų ir erkių</b></span></label></li>
+            <li><label><input type="checkbox" data-k="vanduo"><span><b>Dvi gertuvės arba kuprinė su vandens rezervuaru</b><small>Kuprinė praverčia, jei dar nemokate gerti iš gertuvės važiuodami.</small></span></label></li>
+            <li><label><input type="checkbox" data-k="uzkandziai"><span><b>Užkandžių krepšelis priekyje</b><small>Ant vairo ar rėmo, kad užkandžius pasiektumėte nesustoję.</small></span></label></li>
+            <li><label><input type="checkbox" data-k="zibintai"><span><b>Priekinis ir galinis žibintai</b></span></label></li>
+            <li><label><input type="checkbox" data-k="baterija"><span><b>Išorinė baterija</b></span></label></li>
+            <li><label><input type="checkbox" data-k="ikrovikliai"><span><b>2–3 įkrovikliai su laidais</b><small>Reikės krauti žibintus, dviračio kompiuterį, telefoną ir išorinę bateriją.</small></span></label></li>
+            <li><label><input type="checkbox" data-k="geliai"><span><b>Kofeino geliai ir sportinių gėrimų milteliai</b></span></label></li>
+            <li><label><input type="checkbox" data-k="vaistai"><span><b>Pleistrai ir asmeniniai vaistai</b></span></label></li>
+            <li><label><input type="checkbox" data-k="dokumentai"><span><b>Asmens tapatybės kortelė ir ESDK</b><small>Europos sveikatos draudimo kortelė.</small></span></label></li>
+            <li><label><input type="checkbox" data-k="maudymuisi"><span><b>Maudymosi drabužiai</b><small>Paplūdimiams ir Līvu akvaparkui Jūrmaloje.</small></span></label></li>
+          </ul>
+        </div>
+
+        <div class="pcard note">
+          <div class="ph"><h3>Bendrai grupei</h3></div>
+          <p>Remonto įrankius visai grupei veža vienas žmogus. Jums reikia tik savo kameros, auselės ir grandinės jungčių: jos tinka tik jūsų dviračiui.</p>
+          <p>Spynos: dviejų užtenka keturiems.</p>
+        </div>
+
+        <div class="pcard">
+          <div class="ph"><h3>Kiekvieną dieną kelyje</h3></div>
+          <ul class="daily">
+            <li><span class="w">Rytas</span><span>Kava ir sotūs, angliavandenių gausūs pusryčiai.</span></li>
+            <li><span class="w">Prieš važiuojant</span><span>Kremas nuo nutrynimų ir patikrintas padangų slėgis.</span></li>
+            <li><span class="w">Kelyje</span><span>Gerkite pagal priminimą, nelaukdami troškulio.</span></li>
+            <li><span class="w">Vakare</span><span>Apžiūrėkite, ar neprisisiurbė erkė.</span></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <footer class="band small">
@@ -188,6 +263,7 @@ const HL = [
   {km:304.2,n:'Lyvių pakrantė',t:'Mazirbė ir nedideli žvejų kaimeliai Slyterės nacionaliniame parke.'},
   {km:324.7,n:'Kolkos ragas',t:'Kuršo smaigalys, kur Rygos įlanka susitinka su atvira Baltijos jūra. Mūsų maršrute čia pažymėta parduotuvė (Kolkasrags).'},
   {km:454.3,n:'Jūrmala',t:'Pušynai ir ilgas smėlio paplūdimys visai šalia Rygos. Čia nakvosime dvi naktis.'},
+  {km:454.3,n:'Līvu akvaparkas',t:'Didelis vandens parkas Jūrmaloje. Greičiausiai čia praleisime laisvą dieną tarp dviejų nakvynių.'},
   {km:476.9,n:'Rygos senamiestis',t:'UNESCO pasaulio paveldo senamiestis, garsėjantis jugendo stiliaus pastatais.'},
   {km:660.2,n:'Pernu',t:'Estijos „vasaros sostinė“, paplūdimių miestas apie 6 km nuo maršruto.'},
   {km:806.9,n:'Talino senamiestis',t:'UNESCO pasaulio paveldo viduramžių senamiestis ir mūsų finišas.'}
@@ -352,6 +428,18 @@ function profMove(e){
 pbox.addEventListener('pointermove',profMove);
 pbox.addEventListener('pointerdown',profMove);
 pbox.addEventListener('pointerleave',()=>{posKm=null; drawMap(); const c=$('#pcur'); if(c) c.setAttribute('visibility','hidden'); rd.textContent='Veskite pelę ar pirštą per grafiką ir pamatysite aukštį bet kuriame taške.';});
+}
+{
+const KEY='kt-prep-v1';
+let st={}; try{st=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const cards=[...document.querySelectorAll('#prep .pcard[data-g]')];
+const upd=()=>cards.forEach(c=>{const b=[...c.querySelectorAll('input')]; c.querySelector('.pc').textContent=`${b.filter(x=>x.checked).length} iš ${b.length}`;});
+document.querySelectorAll('#prep input[type=checkbox]').forEach(b=>{
+  b.checked=!!st[b.dataset.k];
+  b.addEventListener('change',()=>{ if(b.checked) st[b.dataset.k]=1; else delete st[b.dataset.k]; save(); upd(); });
+});
+upd();
 }
 </script>
 </body>
