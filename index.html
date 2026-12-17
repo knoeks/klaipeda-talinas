@@ -161,6 +161,8 @@ footer p+p{margin-top:6px}
 
 /* Off-screen: loops pause while the countdown is not visible (added for the build; no visual change). */
 .cd-offscreen .cd-anim{animation-play-state:paused!important}
+/* phones: the stacked board is shown at about 0.6 scale, so the small grey labels get bigger type (about 12-13 px on screen) */
+@container cd (max-width:760px){.cd-lab{font-size:21px!important}.cd-caps{letter-spacing:.2em!important}}
 </style>
 </head>
 <body>
@@ -183,8 +185,8 @@ footer p+p{margin-top:6px}
 
 <div style="position:relative">
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 24px;margin-bottom:28px">
-<h2 style="margin:0;display:flex;align-items:center;gap:14px;font:600 14px/1.2 Barlow,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#d5dde0"><span class="cd-anim" style="flex:none;width:10px;height:10px;border-radius:50%;background:{{accent}};box-shadow:0 0 16px {{accent}};animation:{{pulseAnim}}"></span>Jūra jau laukia</h2>
-<p style="margin:0;font:500 13px/1.3 Barlow,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8d9da3">Startas · <span style="color:#d5dde0">{{startLabel}}</span> · Klaipėda</p>
+<h2 class="cd-lab cd-caps" style="margin:0;display:flex;align-items:center;gap:14px;font:600 14px/1.2 Barlow,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#d5dde0"><span class="cd-anim" style="flex:none;width:10px;height:10px;border-radius:50%;background:{{accent}};box-shadow:0 0 16px {{accent}};animation:{{pulseAnim}}"></span>Jūra jau laukia</h2>
+<p class="cd-lab cd-caps" style="margin:0;font:500 13px/1.3 Barlow,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#8d9da3">Startas · <span style="color:#d5dde0">{{startLabel}}</span> · Klaipėda</p>
 </div>
 
 <div role="timer" aria-label="{{srLabel}}" style="position:relative;z-index:1;display:flex;flex-wrap:wrap;border-top:1px solid rgba(244,241,236,.14);border-bottom:1px solid transparent">
@@ -192,7 +194,7 @@ footer p+p{margin-top:6px}
 <div class="cd-anim" style="font:800 clamp(150px,38cqw,450px)/.8 'Barlow Condensed',sans-serif;letter-spacing:-.02em;margin-left:-.045em;color:{{heroColor}};text-shadow:0 0 90px {{glowText}};font-variant-numeric:tabular-nums;animation:cd-flicker 11s linear infinite,{{dayAnim}}">{{days}}</div>
 <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin-top:24px">
 <span class="cd-once" style="font:700 24px/1 'Barlow Condensed',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:{{accent}};animation:{{dienosAnim}}">{{daysWord}}</span>
-<span class="cd-once" style="font:500 15px/1.3 Barlow,sans-serif;color:#b9c4c8;animation:{{subAnim}}">iki starto Klaipėdoje</span>
+<span class="cd-once cd-lab" style="font:500 15px/1.3 Barlow,sans-serif;color:#b9c4c8;animation:{{subAnim}}">iki starto Klaipėdoje</span>
 </div>
 </div>
 
@@ -202,21 +204,21 @@ footer p+p{margin-top:6px}
 <span style="display:block;height:1em;overflow:hidden"><span class="cd-reel" style="display:block;width:1ch;word-break:break-all;text-align:center;transform:translateY(-{{r0}}em);transition:{{reelTr}}">01234567890123456789</span></span>
 <span style="display:block;height:1em;overflow:hidden"><span class="cd-reel" style="display:block;width:1ch;word-break:break-all;text-align:center;transform:translateY(-{{r1}}em);transition:{{reelTr}}">01234567890123456789</span></span>
 </div>
-<span style="font:600 13px/1 Barlow,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#8d9da3">Val.</span>
+<span class="cd-lab cd-caps" style="font:600 13px/1 Barlow,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#8d9da3">Val.</span>
 </div>
 <div style="flex:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(244,241,236,.08)">
 <div style="display:flex;font:700 clamp(72px,9.4cqw,116px)/1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums;color:#f4f1ec">
 <span style="display:block;height:1em;overflow:hidden"><span class="cd-reel" style="display:block;width:1ch;word-break:break-all;text-align:center;transform:translateY(-{{r2}}em);transition:{{reelTr}}">01234567890123456789</span></span>
 <span style="display:block;height:1em;overflow:hidden"><span class="cd-reel" style="display:block;width:1ch;word-break:break-all;text-align:center;transform:translateY(-{{r3}}em);transition:{{reelTr}}">01234567890123456789</span></span>
 </div>
-<span style="font:600 13px/1 Barlow,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#8d9da3">Min.</span>
+<span class="cd-lab cd-caps" style="font:600 13px/1 Barlow,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#8d9da3">Min.</span>
 </div>
 <div style="flex:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0">
 <div class="cd-anim" style="display:flex;font:700 clamp(72px,9.4cqw,116px)/1 'Barlow Condensed',sans-serif;font-variant-numeric:tabular-nums;color:{{accent}};text-shadow:0 0 18px {{glowText}};transform-origin:0 50%;animation:{{beatAnim}}">
 <span style="display:block;height:1em;overflow:hidden"><span class="cd-reel" style="display:block;width:1ch;word-break:break-all;text-align:center;transform:translateY(-{{r4}}em);transition:{{reelTr}}">01234567890123456789</span></span>
 <span style="display:block;height:1em;overflow:hidden"><span class="cd-reel" style="display:block;width:1ch;word-break:break-all;text-align:center;transform:translateY(-{{r5}}em);transition:{{reelTr}}">01234567890123456789</span></span>
 </div>
-<span style="font:600 13px/1 Barlow,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#8d9da3">Sek.</span>
+<span class="cd-lab cd-caps" style="font:600 13px/1 Barlow,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#8d9da3">Sek.</span>
 </div>
 </div>
 </div>
